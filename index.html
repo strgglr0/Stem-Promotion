@@ -124,11 +124,14 @@
 
       .nav-cta,
       .button {
+        align-items: center;
         justify-content: center;
         gap: 10px;
         border-radius: 999px;
         font-size: 0.82rem;
         font-weight: 700;
+        line-height: 1;
+        white-space: nowrap;
         transition: transform 160ms ease, background 160ms ease;
       }
 
@@ -304,12 +307,12 @@
       .badge-card {
         position: relative;
         width: min(70%, 284px);
+        aspect-ratio: 1;
         padding: 11px;
         border: 1px solid rgba(255, 255, 255, 0.23);
-        border-radius: 30px;
+        border-radius: 50%;
         background: rgba(255, 255, 255, 0.1);
         box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
-        transform: rotate(3deg);
         backdrop-filter: blur(12px);
       }
 
@@ -317,7 +320,7 @@
         display: block;
         width: 100%;
         aspect-ratio: 1;
-        border-radius: 21px;
+        border-radius: 50%;
         object-fit: cover;
       }
 
@@ -836,15 +839,15 @@
       <section class="hero" id="home">
         <div class="hero-grid shell">
           <div class="hero-content">
-            <p class="eyebrow">Plaridel Integrated National High School</p>
+            <p class="eyebrow">STEM Strand · Plaridel INHS</p>
             <h1>Curiosity<br />builds <span>tomorrow.</span></h1>
             <p class="hero-copy">
-              Ask big questions. Explore how the world works. Find your place in the ideas and
-              discoveries shaping what comes next.
+              Explore how the world works, turn questions into new ideas, and discover where a
+              future in STEM can take you.
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#about">Discover the STEM Strand <span aria-hidden="true">→</span></a>
-              <a class="text-link" href="#explore">What will you explore? <span aria-hidden="true">↓</span></a>
+              <a class="button button-primary" href="#about">Explore the STEM Strand <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="#explore">See what you can explore <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <div class="hero-art" aria-label="Science, Technology, Engineering and Mathematics Club emblem">
@@ -926,7 +929,7 @@
               STEM can open doors to further study and careers across a wide range of fields.
               Explore what interests you and keep asking what’s possible.
             </p>
-            <a class="button" href="#visit">Come learn more <span aria-hidden="true">→</span></a>
+            <a class="button" href="#visit">Find the school <span aria-hidden="true">→</span></a>
           </div>
           <div class="possibility-list" aria-label="Fields to explore">
             <div class="possibility">
