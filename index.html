@@ -306,11 +306,14 @@
 
       .badge-card {
         position: relative;
+        display: grid;
         width: min(70%, 284px);
         aspect-ratio: 1;
+        place-items: center;
         padding: 11px;
         border: 1px solid rgba(255, 255, 255, 0.23);
         border-radius: 50%;
+        overflow: hidden;
         background: rgba(255, 255, 255, 0.1);
         box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
         backdrop-filter: blur(12px);
@@ -319,6 +322,7 @@
       .badge-card img {
         display: block;
         width: 100%;
+        height: 100%;
         aspect-ratio: 1;
         border-radius: 50%;
         object-fit: cover;
