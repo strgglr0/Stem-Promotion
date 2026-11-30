@@ -192,6 +192,7 @@
         padding: clamp(64px, 9vw, 112px) 0 88px;
         color: white;
         background:
+          radial-gradient(220px circle at var(--pointer-x, 75%) var(--pointer-y, 16%), rgba(216, 243, 106, 0.28), transparent 100%),
           radial-gradient(ellipse at 75% 16%, rgba(216, 243, 106, 0.17), transparent 28%),
           radial-gradient(ellipse at 18% 110%, rgba(76, 142, 93, 0.32), transparent 38%),
           var(--green-dark);
@@ -796,6 +797,11 @@
         opacity: 0.88;
       }
 
+      .gallery-card.filter-enter {
+        animation: gallery-filter-enter 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        animation-delay: calc(var(--filter-order, 0) * 35ms);
+      }
+
       .gallery-card:focus-visible,
       .gallery-filter:focus-visible,
       .lightbox button:focus-visible {
@@ -933,13 +939,13 @@
 
       .js .reveal {
         opacity: 0;
-        transform: translateY(18px);
-        transition: opacity 550ms ease, transform 550ms ease;
+        transform: translateY(26px) scale(0.985);
+        transition: opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
       }
 
       .js .reveal.is-visible {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
 
       .js .mind-card.reveal.is-visible:hover {
@@ -959,6 +965,23 @@
       .gallery-card.reveal:nth-child(4n + 4),
       .mind-card.reveal:nth-child(4n + 4) {
         transition-delay: 210ms;
+      }
+
+      .path-card.reveal:nth-child(2),
+      .fit-card.reveal:nth-child(2),
+      .possibility.reveal:nth-child(2) {
+        transition-delay: 90ms;
+      }
+
+      .path-card.reveal:nth-child(3),
+      .fit-card.reveal:nth-child(3),
+      .possibility.reveal:nth-child(3) {
+        transition-delay: 180ms;
+      }
+
+      .fit-card.reveal:nth-child(4),
+      .possibility.reveal:nth-child(4) {
+        transition-delay: 270ms;
       }
 
       @keyframes hero-enter {
@@ -1029,6 +1052,18 @@
         to {
           opacity: 1;
           transform: translateX(0);
+        }
+      }
+
+      @keyframes gallery-filter-enter {
+        from {
+          opacity: 0;
+          transform: translateY(16px) scale(0.97);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
         }
       }
 
@@ -1818,7 +1853,20 @@
 
       const scrollProgressBar = document.querySelector(".scroll-progress-bar");
       const backToTopButton = document.querySelector(".back-to-top");
+      const hero = document.querySelector(".hero");
       let scrollUpdateScheduled = false;
+
+      if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        hero.addEventListener("pointermove", (event) => {
+          const bounds = hero.getBoundingClientRect();
+          hero.style.setProperty("--pointer-x", `${event.clientX - bounds.left}px`);
+          hero.style.setProperty("--pointer-y", `${event.clientY - bounds.top}px`);
+        });
+        hero.addEventListener("pointerleave", () => {
+          hero.style.removeProperty("--pointer-x");
+          hero.style.removeProperty("--pointer-y");
+        });
+      }
 
       function updateScrollControls() {
         const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -1891,10 +1939,25 @@
           });
           galleryCards.forEach((card) => {
             card.hidden = category !== "all" && card.dataset.category !== category;
+            card.classList.remove("filter-enter");
+          });
+          void galleryGrid.offsetWidth;
+          let visibleIndex = 0;
+          galleryCards.forEach((card) => {
+            if (!card.hidden) {
+              card.style.setProperty("--filter-order", String(visibleIndex++));
+              card.classList.add("filter-enter");
+            }
           });
           const count = visibleGalleryCards().length;
           galleryCount.textContent = `${count} ${count === 1 ? "moment" : "moments"}`;
         });
+      });
+
+      galleryGrid.addEventListener("animationend", (event) => {
+        if (event.target.matches(".gallery-card.filter-enter")) {
+          event.target.classList.remove("filter-enter");
+        }
       });
 
       galleryCards.forEach((card) => {
@@ -1915,6 +1978,9 @@
         if (event.key === "ArrowRight") showPhoto(activePhoto + 1, 1);
       });
 
+      document.querySelectorAll(".path-card, .fit-card, .possibility").forEach((item) => {
+        item.classList.add("reveal");
+      });
       const revealItems = document.querySelectorAll(".reveal");
       if ("IntersectionObserver" in window) {
         const revealObserver = new IntersectionObserver((entries, observer) => {
