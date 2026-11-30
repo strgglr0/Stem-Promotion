@@ -181,6 +181,7 @@
 
       .hero::before {
         position: absolute;
+        z-index: 0;
         inset: 0;
         background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
         background-position: 14px 14px;
@@ -191,8 +192,21 @@
         pointer-events: none;
       }
 
+      .hero::after {
+        position: absolute;
+        top: -110px;
+        right: 8%;
+        width: min(42vw, 520px);
+        aspect-ratio: 1;
+        background: url("Plaridel%20Logo.jpe") center / contain no-repeat;
+        content: "";
+        opacity: 0.08;
+        pointer-events: none;
+      }
+
       .hero-grid {
         position: relative;
+        z-index: 1;
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(280px, 0.86fr);
         align-items: center;
@@ -783,6 +797,14 @@
         object-fit: contain;
       }
 
+      .lightbox-image.slide-from-right {
+        animation: photo-slide-from-right 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      .lightbox-image.slide-from-left {
+        animation: photo-slide-from-left 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
       .lightbox-bar {
         display: flex;
         align-items: center;
@@ -942,6 +964,30 @@
 
         50% {
           transform: translateY(-5px);
+        }
+      }
+
+      @keyframes photo-slide-from-right {
+        from {
+          opacity: 0.35;
+          transform: translateX(32px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes photo-slide-from-left {
+        from {
+          opacity: 0.35;
+          transform: translateX(-32px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0);
         }
       }
 
@@ -1111,6 +1157,12 @@
 
         .hero {
           padding: 61px 0 53px;
+        }
+
+        .hero::after {
+          top: -35px;
+          right: -14%;
+          width: 300px;
         }
 
         .hero-grid {
@@ -1295,7 +1347,7 @@
         <a class="brand" href="#home" aria-label="Plaridel Integrated National High School STEM home">
           <img
             class="brand-seal"
-            src="901907616_1662075232280781_5850940867161704393_n.jpe"
+            src="Plaridel%20Logo.jpe"
             alt="Plaridel Integrated National High School seal"
             width="554"
             height="554"
@@ -1336,7 +1388,7 @@
             <span class="floating-label label-bottom">Make ideas matter</span>
             <div class="badge-card">
               <img
-                src="338415411_196559936417909_5448588743908208242_n.jpg"
+                src="Stem%20Logo.jpg"
                 alt="Science, Technology, Engineering and Mathematics Club emblem of Plaridel Integrated National High School"
                 width="648"
                 height="649"
@@ -1661,7 +1713,7 @@
     <footer>
       <div class="footer-wrap shell">
         <a class="footer-brand" href="#home">
-          <img src="901907616_1662075232280781_5850940867161704393_n.jpe" alt="" width="554" height="554" />
+          <img src="Plaridel%20Logo.jpe" alt="" width="554" height="554" />
           <span>Plaridel Integrated National High School</span>
         </a>
         <span>Science · Technology · Engineering · Mathematics</span>
@@ -1693,13 +1745,18 @@
         return galleryCards.filter((card) => !card.hidden);
       }
 
-      function showPhoto(index) {
+      function showPhoto(index, direction = 0) {
         const visibleCards = visibleGalleryCards();
         activePhoto = (index + visibleCards.length) % visibleCards.length;
         const card = visibleCards[activePhoto];
+        lightboxImage.classList.remove("slide-from-left", "slide-from-right");
         lightboxImage.src = card.dataset.image;
         lightboxImage.alt = card.querySelector("img").alt;
         lightboxCaption.textContent = card.dataset.caption;
+        if (direction !== 0) {
+          void lightboxImage.offsetWidth;
+          lightboxImage.classList.add(direction > 0 ? "slide-from-right" : "slide-from-left");
+        }
       }
 
       galleryFilters.forEach((filter) => {
@@ -1724,14 +1781,14 @@
       });
 
       lightbox.querySelector("[data-lightbox-close]").addEventListener("click", () => lightbox.close());
-      lightbox.querySelector("[data-lightbox-previous]").addEventListener("click", () => showPhoto(activePhoto - 1));
-      lightbox.querySelector("[data-lightbox-next]").addEventListener("click", () => showPhoto(activePhoto + 1));
+      lightbox.querySelector("[data-lightbox-previous]").addEventListener("click", () => showPhoto(activePhoto - 1, -1));
+      lightbox.querySelector("[data-lightbox-next]").addEventListener("click", () => showPhoto(activePhoto + 1, 1));
       lightbox.addEventListener("click", (event) => {
         if (event.target === lightbox) lightbox.close();
       });
       lightbox.addEventListener("keydown", (event) => {
-        if (event.key === "ArrowLeft") showPhoto(activePhoto - 1);
-        if (event.key === "ArrowRight") showPhoto(activePhoto + 1);
+        if (event.key === "ArrowLeft") showPhoto(activePhoto - 1, -1);
+        if (event.key === "ArrowRight") showPhoto(activePhoto + 1, 1);
       });
 
       const revealItems = document.querySelectorAll(".reveal");
