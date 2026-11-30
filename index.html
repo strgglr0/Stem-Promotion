@@ -198,7 +198,7 @@
         right: 8%;
         width: min(42vw, 520px);
         aspect-ratio: 1;
-        background: url("Plaridel%20Logo.jpe") center / contain no-repeat;
+        background: url("Plaridel%20Logo.png") center / contain no-repeat;
         content: "";
         opacity: 0.08;
         pointer-events: none;
@@ -496,6 +496,13 @@
         border: 1px solid rgba(23, 35, 27, 0.1);
         border-radius: 18px;
         background: rgba(255, 255, 255, 0.62);
+        transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+      }
+
+      .path-card:hover {
+        transform: translateY(-5px);
+        background: #fffefa;
+        box-shadow: 0 16px 34px rgba(23, 35, 27, 0.11);
       }
 
       .card-icon {
@@ -507,6 +514,11 @@
         border-radius: 14px;
         color: var(--green);
         background: #dbe8c7;
+        transition: transform 220ms ease;
+      }
+
+      .path-card:hover .card-icon {
+        transform: rotate(-6deg) scale(1.06);
       }
 
       .card-icon svg {
@@ -570,6 +582,13 @@
         border: 1px solid rgba(23, 35, 27, 0.1);
         border-radius: 16px;
         background: #f5f4ed;
+        transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+      }
+
+      .fit-card:hover {
+        transform: translateY(-4px);
+        background: #fffefa;
+        box-shadow: 0 12px 28px rgba(23, 35, 27, 0.09);
       }
 
       .fit-card span {
@@ -636,6 +655,12 @@
         border: 1px solid rgba(23, 35, 27, 0.1);
         border-radius: 15px;
         background: #fffefa;
+        transition: transform 220ms ease, box-shadow 220ms ease;
+      }
+
+      .possibility:hover {
+        transform: translateX(5px);
+        box-shadow: 0 10px 24px rgba(23, 35, 27, 0.08);
       }
 
       .possibility-number {
@@ -1347,7 +1372,7 @@
         <a class="brand" href="#home" aria-label="Plaridel Integrated National High School STEM home">
           <img
             class="brand-seal"
-            src="Plaridel%20Logo.jpe"
+            src="Plaridel%20Logo.png"
             alt="Plaridel Integrated National High School seal"
             width="554"
             height="554"
@@ -1713,7 +1738,7 @@
     <footer>
       <div class="footer-wrap shell">
         <a class="footer-brand" href="#home">
-          <img src="Plaridel%20Logo.jpe" alt="" width="554" height="554" />
+          <img src="Plaridel%20Logo.png" alt="" width="554" height="554" />
           <span>Plaridel Integrated National High School</span>
         </a>
         <span>Science · Technology · Engineering · Mathematics</span>
