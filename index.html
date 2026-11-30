@@ -170,6 +170,7 @@
 
       .hero {
         position: relative;
+        isolation: isolate;
         overflow: hidden;
         padding: clamp(64px, 9vw, 112px) 0 88px;
         color: white;
@@ -197,6 +198,7 @@
         inset: 0;
         background: url("Plaridel%20Logo.png") center / cover no-repeat;
         content: "";
+        mix-blend-mode: multiply;
         opacity: 0.1;
         pointer-events: none;
       }
@@ -1542,8 +1544,8 @@
               <img src="Expo/6484797b-c720-43a2-aec3-4629c2ba0ea4.jpe" alt="A moment from the STEM Expo" loading="lazy" />
               <span>STEM Expo</span>
             </button>
-            <button class="gallery-card reveal" type="button" data-category="expo" data-image="Expo/ae4e68e4-4a28-40a5-b4c7-d4c2f685f95f.jpe" data-caption="STEM Expo">
-              <img src="Expo/ae4e68e4-4a28-40a5-b4c7-d4c2f685f95f.jpe" alt="A moment from the STEM Expo" loading="lazy" />
+            <button class="gallery-card reveal" type="button" data-category="expo" data-image="Expo/first.jpe" data-caption="STEM Expo">
+              <img src="Expo/first.jpe" alt="A moment from the STEM Expo" loading="lazy" />
               <span>STEM Expo</span>
             </button>
             <button class="gallery-card reveal" type="button" data-category="expo" data-image="Expo/dee59a76-9c81-4a4c-ad1a-99a078791834.jpe" data-caption="STEM Expo">
@@ -1554,8 +1556,8 @@
               <img src="Expo/ec834da5-e00a-47fa-868b-0a00e2d280d6.jpe" alt="A moment from the STEM Expo" loading="lazy" />
               <span>STEM Expo</span>
             </button>
-            <button class="gallery-card reveal" type="button" data-category="stem-day" data-image="Stem day/8d3fd4bc-10bf-4d2f-864f-959afa13163f.jpe" data-caption="STEM Day">
-              <img src="Stem day/8d3fd4bc-10bf-4d2f-864f-959afa13163f.jpe" alt="A moment from STEM Day" loading="lazy" />
+            <button class="gallery-card reveal" type="button" data-category="stem-day" data-image="Stem day/first.jpe" data-caption="STEM Day">
+              <img src="Stem day/first.jpe" alt="A moment from STEM Day" loading="lazy" />
               <span>STEM Day</span>
             </button>
             <button class="gallery-card reveal" type="button" data-category="stem-day" data-image="Stem day/45ed6621-16ee-4425-9ea3-8ca186dd81ba.jpe" data-caption="STEM Day">
@@ -1598,8 +1600,8 @@
               <img src="STEM SURP( Student University Review Program)/6125f8d2-21f8-47e5-b15a-b40cc7dd3846.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
               <span>STEM SURP</span>
             </button>
-            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/8181b4b9-51af-49ff-b734-00619de9ad8d.jpe" data-caption="STEM Student University Review Program">
-              <img src="STEM SURP( Student University Review Program)/8181b4b9-51af-49ff-b734-00619de9ad8d.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/first.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/first.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
               <span>STEM SURP</span>
             </button>
             <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/41430c02-aa12-429e-b7e3-56e3e1303548.jpe" data-caption="STEM Student University Review Program">
@@ -1749,7 +1751,24 @@
     <script>
       document.documentElement.classList.add("js");
 
+      const galleryGrid = document.querySelector(".gallery-grid");
       const galleryCards = Array.from(document.querySelectorAll(".gallery-card"));
+      const categoryOrder = new Map(
+        [...new Set(galleryCards.map((card) => card.dataset.category))]
+          .map((category, index) => [category, index]),
+      );
+      galleryCards.sort((left, right) => {
+        const categoryDifference = categoryOrder.get(left.dataset.category) - categoryOrder.get(right.dataset.category);
+        if (categoryDifference !== 0) return categoryDifference;
+
+        const leftName = left.dataset.image.split("/").pop();
+        const rightName = right.dataset.image.split("/").pop();
+        if (leftName === "first.jpe") return rightName === "first.jpe" ? 0 : -1;
+        if (rightName === "first.jpe") return 1;
+        return leftName.localeCompare(rightName);
+      });
+      galleryGrid.append(...galleryCards);
+
       const galleryFilters = Array.from(document.querySelectorAll(".gallery-filter"));
       const galleryCount = document.querySelector("#gallery-count");
       const lightbox = document.querySelector(".lightbox");
