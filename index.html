@@ -194,13 +194,10 @@
 
       .hero::after {
         position: absolute;
-        top: -110px;
-        right: 8%;
-        width: min(42vw, 520px);
-        aspect-ratio: 1;
-        background: url("Plaridel%20Logo.png") center / contain no-repeat;
+        inset: 0;
+        background: url("Plaridel%20Logo.png") center / cover no-repeat;
         content: "";
-        opacity: 0.08;
+        opacity: 0.1;
         pointer-events: none;
       }
 
@@ -1182,12 +1179,6 @@
 
         .hero {
           padding: 61px 0 53px;
-        }
-
-        .hero::after {
-          top: -35px;
-          right: -14%;
-          width: 300px;
         }
 
         .hero-grid {
