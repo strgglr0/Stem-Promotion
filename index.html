@@ -179,6 +179,10 @@
         gap: clamp(48px, 8vw, 110px);
       }
 
+      .hero-content {
+        animation: hero-enter 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+
       .eyebrow {
         display: inline-flex;
         align-items: center;
@@ -278,6 +282,7 @@
         aspect-ratio: 1;
         border: 1px solid rgba(255, 255, 255, 0.18);
         border-radius: 50%;
+        animation: orbit-breathe 9s ease-in-out infinite;
       }
 
       .orbit::before,
@@ -317,6 +322,7 @@
         background: rgba(255, 255, 255, 0.1);
         box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
         backdrop-filter: blur(12px);
+        animation: badge-float 6s ease-in-out infinite;
       }
 
       .badge-card img {
@@ -355,11 +361,13 @@
       .label-top {
         top: 15%;
         left: 3%;
+        animation: label-float 7s ease-in-out infinite;
       }
 
       .label-bottom {
         right: 2%;
         bottom: 14%;
+        animation: label-float 7s 1.2s ease-in-out infinite;
       }
 
       .intro {
@@ -611,6 +619,299 @@
         font-size: 1.2rem;
       }
 
+      .memories {
+        padding: 82px 0 90px;
+        background: #fffefa;
+      }
+
+      .gallery-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin: 0 0 26px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .gallery-filter {
+        min-height: 40px;
+        padding: 0 17px;
+        border: 1px solid rgba(23, 35, 27, 0.13);
+        border-radius: 999px;
+        color: var(--green);
+        background: transparent;
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+      }
+
+      .gallery-filter:hover,
+      .gallery-filter[aria-pressed="true"] {
+        border-color: var(--green);
+        color: white;
+        background: var(--green);
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .gallery-card {
+        position: relative;
+        display: block;
+        width: 100%;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        border-radius: 15px;
+        color: white;
+        background: var(--green-dark);
+        text-align: left;
+        cursor: pointer;
+        isolation: isolate;
+      }
+
+      .gallery-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        transition: transform 350ms ease, opacity 250ms ease;
+      }
+
+      .gallery-card::after {
+        position: absolute;
+        z-index: 0;
+        inset: 35% 0 0;
+        background: linear-gradient(transparent, rgba(7, 28, 18, 0.82));
+        content: "";
+        pointer-events: none;
+      }
+
+      .gallery-card span {
+        position: absolute;
+        z-index: 1;
+        right: 15px;
+        bottom: 14px;
+        left: 15px;
+        font-size: 0.82rem;
+        font-weight: 750;
+      }
+
+      .gallery-card:hover img,
+      .gallery-card:focus-visible img {
+        transform: scale(1.055);
+        opacity: 0.88;
+      }
+
+      .gallery-card:focus-visible,
+      .gallery-filter:focus-visible,
+      .lightbox button:focus-visible {
+        outline: 3px solid var(--lime);
+        outline-offset: 3px;
+      }
+
+      .gallery-card[hidden] {
+        display: none;
+      }
+
+      .gallery-count {
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .lightbox {
+        width: min(940px, calc(100% - 32px));
+        max-width: none;
+        max-height: calc(100% - 32px);
+        padding: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 18px;
+        color: white;
+        background: #10271b;
+        box-shadow: 0 24px 90px rgba(0, 0, 0, 0.55);
+      }
+
+      .lightbox::backdrop {
+        background: rgba(5, 16, 10, 0.86);
+        backdrop-filter: blur(5px);
+      }
+
+      .lightbox-image {
+        display: block;
+        width: 100%;
+        max-height: calc(100vh - 150px);
+        border-radius: 10px;
+        object-fit: contain;
+      }
+
+      .lightbox-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 14px 4px 2px;
+      }
+
+      .lightbox-caption {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.9rem;
+      }
+
+      .lightbox-controls {
+        display: flex;
+        gap: 8px;
+      }
+
+      .lightbox button {
+        min-width: 40px;
+        min-height: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 50%;
+        color: white;
+        background: rgba(255, 255, 255, 0.08);
+        font: inherit;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 160ms ease, transform 160ms ease;
+      }
+
+      .lightbox button:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .minds {
+        padding: 82px 0 88px;
+        background: #e9eee2;
+      }
+
+      .minds-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .mind-card {
+        overflow: hidden;
+        border: 1px solid rgba(23, 35, 27, 0.1);
+        border-radius: 17px;
+        background: rgba(255, 255, 255, 0.72);
+        transition: transform 220ms ease, box-shadow 220ms ease;
+      }
+
+      .mind-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 34px rgba(23, 35, 27, 0.12);
+      }
+
+      .mind-card img {
+        display: block;
+        width: 100%;
+        height: 245px;
+        object-fit: cover;
+        object-position: center 30%;
+        background: #dce5d2;
+      }
+
+      .mind-card-copy {
+        padding: 17px 18px 19px;
+      }
+
+      .mind-card h3 {
+        margin: 0 0 6px;
+        font-size: 0.94rem;
+      }
+
+      .mind-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 550ms ease, transform 550ms ease;
+      }
+
+      .js .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .js .mind-card.reveal.is-visible:hover {
+        transform: translateY(-5px);
+      }
+
+      .gallery-card.reveal:nth-child(4n + 2),
+      .mind-card.reveal:nth-child(4n + 2) {
+        transition-delay: 70ms;
+      }
+
+      .gallery-card.reveal:nth-child(4n + 3),
+      .mind-card.reveal:nth-child(4n + 3) {
+        transition-delay: 140ms;
+      }
+
+      .gallery-card.reveal:nth-child(4n + 4),
+      .mind-card.reveal:nth-child(4n + 4) {
+        transition-delay: 210ms;
+      }
+
+      @keyframes hero-enter {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes orbit-breathe {
+        0%,
+        100% {
+          transform: scale(0.97);
+          opacity: 0.72;
+        }
+
+        50% {
+          transform: scale(1.03);
+          opacity: 1;
+        }
+      }
+
+      @keyframes badge-float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-9px);
+        }
+      }
+
+      @keyframes label-float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+
       .pathway-note {
         margin: 15px 3px 0;
         color: var(--muted);
@@ -720,6 +1021,16 @@
         .path-card {
           padding: 23px;
         }
+
+        .gallery-grid,
+        .minds-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .gallery-card.reveal:nth-child(n),
+        .mind-card.reveal:nth-child(n) {
+          transition-delay: 0ms;
+        }
       }
 
       @media (max-width: 640px) {
@@ -812,6 +1123,11 @@
           padding: 61px 0;
         }
 
+        .memories,
+        .minds {
+          padding: 61px 0;
+        }
+
         .intro-grid,
         .stem-fit-grid,
         .possibilities-grid {
@@ -848,6 +1164,38 @@
         .cards {
           grid-template-columns: 1fr;
           gap: 12px;
+        }
+
+        .gallery-grid,
+        .minds-grid {
+          gap: 10px;
+        }
+
+        .gallery-card {
+          border-radius: 12px;
+        }
+
+        .gallery-card span {
+          right: 10px;
+          bottom: 10px;
+          left: 10px;
+          font-size: 0.7rem;
+        }
+
+        .mind-card img {
+          height: 190px;
+        }
+
+        .mind-card-copy {
+          padding: 13px;
+        }
+
+        .mind-card h3 {
+          font-size: 0.8rem;
+        }
+
+        .mind-card p {
+          font-size: 0.68rem;
         }
 
         .path-card {
@@ -897,6 +1245,13 @@
         *::after {
           scroll-behavior: auto !important;
           transition-duration: 0.01ms !important;
+          transition-delay: 0ms !important;
+          animation: none !important;
+        }
+
+        .js .reveal {
+          opacity: 1;
+          transform: none;
         }
       }
     </style>
@@ -920,6 +1275,7 @@
         <ul class="nav-links">
           <li><a href="#about">About STEM</a></li>
           <li><a href="#explore">Explore</a></li>
+          <li><a href="#memories">Gallery</a></li>
           <li><a href="#pathways">Possibilities</a></li>
         </ul>
         <a class="nav-cta" href="#visit">Find us <span aria-hidden="true">↗</span></a>
@@ -1049,6 +1405,139 @@
         </div>
       </section>
 
+      <section class="memories" id="memories">
+        <div class="shell">
+          <div class="section-heading reveal">
+            <div>
+              <p class="section-kicker">Scenes from our STEM community</p>
+              <h2>Moments worth remembering.</h2>
+            </div>
+            <p>Take a look back at the people, ideas, and experiences that bring STEM to life.</p>
+          </div>
+          <div class="gallery-filters" role="group" aria-label="Filter photos by event">
+            <button class="gallery-filter" type="button" data-filter="all" aria-pressed="true">All moments</button>
+            <button class="gallery-filter" type="button" data-filter="expo" aria-pressed="false">Expo</button>
+            <button class="gallery-filter" type="button" data-filter="stem-day" aria-pressed="false">STEM Day</button>
+            <button class="gallery-filter" type="button" data-filter="stem-surp" aria-pressed="false">STEM SURP</button>
+          </div>
+          <div class="gallery-grid" aria-live="polite">
+            <button class="gallery-card reveal" type="button" data-category="expo" data-image="Expo/01e32d61-903c-42b7-879f-8a7d6c4c5c54.jpe" data-caption="STEM Expo">
+              <img src="Expo/01e32d61-903c-42b7-879f-8a7d6c4c5c54.jpe" alt="A moment from the STEM Expo" loading="lazy" />
+              <span>STEM Expo</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="expo" data-image="Expo/9e9c0d28-bf9f-4606-9548-46e4ab985281.jpe" data-caption="STEM Expo">
+              <img src="Expo/9e9c0d28-bf9f-4606-9548-46e4ab985281.jpe" alt="A moment from the STEM Expo" loading="lazy" />
+              <span>STEM Expo</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="expo" data-image="Expo/80f28a49-88eb-4f93-a926-3ed3bb59946f.jpe" data-caption="STEM Expo">
+              <img src="Expo/80f28a49-88eb-4f93-a926-3ed3bb59946f.jpe" alt="A moment from the STEM Expo" loading="lazy" />
+              <span>STEM Expo</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="expo" data-image="Expo/466a5e2f-41cc-4245-9a2c-6e0d26083952.jpe" data-caption="STEM Expo">
+              <img src="Expo/466a5e2f-41cc-4245-9a2c-6e0d26083952.jpe" alt="A moment from the STEM Expo" loading="lazy" />
+              <span>STEM Expo</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="expo" data-image="Expo/6484797b-c720-43a2-aec3-4629c2ba0ea4.jpe" data-caption="STEM Expo">
+              <img src="Expo/6484797b-c720-43a2-aec3-4629c2ba0ea4.jpe" alt="A moment from the STEM Expo" loading="lazy" />
+              <span>STEM Expo</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="expo" data-image="Expo/ae4e68e4-4a28-40a5-b4c7-d4c2f685f95f.jpe" data-caption="STEM Expo">
+              <img src="Expo/ae4e68e4-4a28-40a5-b4c7-d4c2f685f95f.jpe" alt="A moment from the STEM Expo" loading="lazy" />
+              <span>STEM Expo</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="expo" data-image="Expo/dee59a76-9c81-4a4c-ad1a-99a078791834.jpe" data-caption="STEM Expo">
+              <img src="Expo/dee59a76-9c81-4a4c-ad1a-99a078791834.jpe" alt="A moment from the STEM Expo" loading="lazy" />
+              <span>STEM Expo</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="expo" data-image="Expo/ec834da5-e00a-47fa-868b-0a00e2d280d6.jpe" data-caption="STEM Expo">
+              <img src="Expo/ec834da5-e00a-47fa-868b-0a00e2d280d6.jpe" alt="A moment from the STEM Expo" loading="lazy" />
+              <span>STEM Expo</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-day" data-image="Stem day/8d3fd4bc-10bf-4d2f-864f-959afa13163f.jpe" data-caption="STEM Day">
+              <img src="Stem day/8d3fd4bc-10bf-4d2f-864f-959afa13163f.jpe" alt="A moment from STEM Day" loading="lazy" />
+              <span>STEM Day</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-day" data-image="Stem day/45ed6621-16ee-4425-9ea3-8ca186dd81ba.jpe" data-caption="STEM Day">
+              <img src="Stem day/45ed6621-16ee-4425-9ea3-8ca186dd81ba.jpe" alt="A moment from STEM Day" loading="lazy" />
+              <span>STEM Day</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-day" data-image="Stem day/25668d04-4a0d-4728-abcf-4c11ca74dad6.jpe" data-caption="STEM Day">
+              <img src="Stem day/25668d04-4a0d-4728-abcf-4c11ca74dad6.jpe" alt="A moment from STEM Day" loading="lazy" />
+              <span>STEM Day</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-day" data-image="Stem day/124195e2-e4ba-4163-ac0c-6991e97d16e9.jpe" data-caption="STEM Day">
+              <img src="Stem day/124195e2-e4ba-4163-ac0c-6991e97d16e9.jpe" alt="A moment from STEM Day" loading="lazy" />
+              <span>STEM Day</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/1d2cf317-5076-47a3-afeb-e905465784ac.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/1d2cf317-5076-47a3-afeb-e905465784ac.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/2ab9796b-6c78-4079-9c62-4d2a0d67c0bd.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/2ab9796b-6c78-4079-9c62-4d2a0d67c0bd.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/4c02ebcf-d167-4e05-aa1a-a500bedec5e2.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/4c02ebcf-d167-4e05-aa1a-a500bedec5e2.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/9aa530b4-6742-4a9d-a389-17bd8379f833.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/9aa530b4-6742-4a9d-a389-17bd8379f833.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/9f8e2db0-d2e5-4ee6-983e-e9a681298a62.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/9f8e2db0-d2e5-4ee6-983e-e9a681298a62.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/09cb5f9a-46a7-4cd2-89a4-88f795d05f46.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/09cb5f9a-46a7-4cd2-89a4-88f795d05f46.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/6125f8d2-21f8-47e5-b15a-b40cc7dd3846.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/6125f8d2-21f8-47e5-b15a-b40cc7dd3846.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/8181b4b9-51af-49ff-b734-00619de9ad8d.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/8181b4b9-51af-49ff-b734-00619de9ad8d.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/41430c02-aa12-429e-b7e3-56e3e1303548.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/41430c02-aa12-429e-b7e3-56e3e1303548.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/a5f28e89-8e6d-49ef-993f-6c6b2116806a.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/a5f28e89-8e6d-49ef-993f-6c6b2116806a.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/ab6f2e90-5a79-4a50-8c48-910077f333a1.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/ab6f2e90-5a79-4a50-8c48-910077f333a1.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/b7862529-72bc-4ae3-a379-ede59f49d231.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/b7862529-72bc-4ae3-a379-ede59f49d231.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/bffd3aec-240c-450b-a9dd-d7aded6dc512.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/bffd3aec-240c-450b-a9dd-d7aded6dc512.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/da256a00-0bab-4f78-9af6-78eee998e7d8.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/da256a00-0bab-4f78-9af6-78eee998e7d8.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/f38f3a07-281e-4d14-bc19-e859e216e40e.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/f38f3a07-281e-4d14-bc19-e859e216e40e.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/fabed3af-4c77-4573-aeab-e25cb3a97251.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/fabed3af-4c77-4573-aeab-e25cb3a97251.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+              <span>STEM SURP</span>
+            </button>
+          </div>
+          <p class="gallery-count" id="gallery-count" aria-live="polite">28 moments</p>
+        </div>
+      </section>
+
       <section class="possibilities shell" id="pathways">
         <div class="possibilities-grid">
           <div class="possibilities-copy">
@@ -1105,6 +1594,35 @@
           </p>
         </div>
       </section>
+      <section class="minds" id="minds">
+        <div class="shell">
+          <div class="section-heading reveal">
+            <div>
+              <p class="section-kicker">Made with curiosity</p>
+              <h2>Meet the minds behind this page.</h2>
+            </div>
+            <p>A little introduction to the team who brought this STEM story together.</p>
+          </div>
+          <div class="minds-grid">
+            <article class="mind-card reveal">
+              <img src=" Minds Behind Stem Promotion Page/Rica Mae Noche - Main.jpe" alt="Portrait of Rica Mae Noche" loading="lazy" />
+              <div class="mind-card-copy"><h3>Rica Mae Noche</h3><p>STEM Strand Promotion Team</p></div>
+            </article>
+            <article class="mind-card reveal">
+              <img src=" Minds Behind Stem Promotion Page/Andrea Marie Caguil.jpe" alt="Portrait of Andrea Marie Caguil" loading="lazy" />
+              <div class="mind-card-copy"><h3>Andrea Marie Caguil</h3><p>STEM Strand Promotion Team</p></div>
+            </article>
+            <article class="mind-card reveal">
+              <img src=" Minds Behind Stem Promotion Page/Angelo Comendador.jpg" alt="Portrait of Angelo Comendador" loading="lazy" />
+              <div class="mind-card-copy"><h3>Angelo Comendador</h3><p>STEM Strand Promotion Team</p></div>
+            </article>
+            <article class="mind-card reveal">
+              <img src=" Minds Behind Stem Promotion Page/Jude Kelvin Mendevil.jpe" alt="Portrait of Jude Kelvin Mendevil" loading="lazy" />
+              <div class="mind-card-copy"><h3>Jude Kelvin Mendevil</h3><p>STEM Strand Promotion Team</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -1116,5 +1634,87 @@
         <span>Science · Technology · Engineering · Mathematics</span>
       </div>
     </footer>
+    <dialog class="lightbox" aria-label="Photo viewer">
+      <img class="lightbox-image" src="" alt="" />
+      <div class="lightbox-bar">
+        <p class="lightbox-caption"></p>
+        <div class="lightbox-controls">
+          <button type="button" data-lightbox-previous aria-label="Previous photo">←</button>
+          <button type="button" data-lightbox-next aria-label="Next photo">→</button>
+          <button type="button" data-lightbox-close aria-label="Close photo viewer">×</button>
+        </div>
+      </div>
+    </dialog>
+    <script>
+      document.documentElement.classList.add("js");
+
+      const galleryCards = Array.from(document.querySelectorAll(".gallery-card"));
+      const galleryFilters = Array.from(document.querySelectorAll(".gallery-filter"));
+      const galleryCount = document.querySelector("#gallery-count");
+      const lightbox = document.querySelector(".lightbox");
+      const lightboxImage = document.querySelector(".lightbox-image");
+      const lightboxCaption = document.querySelector(".lightbox-caption");
+      let activePhoto = 0;
+
+      function visibleGalleryCards() {
+        return galleryCards.filter((card) => !card.hidden);
+      }
+
+      function showPhoto(index) {
+        const visibleCards = visibleGalleryCards();
+        activePhoto = (index + visibleCards.length) % visibleCards.length;
+        const card = visibleCards[activePhoto];
+        lightboxImage.src = card.dataset.image;
+        lightboxImage.alt = card.querySelector("img").alt;
+        lightboxCaption.textContent = card.dataset.caption;
+      }
+
+      galleryFilters.forEach((filter) => {
+        filter.addEventListener("click", () => {
+          const category = filter.dataset.filter;
+          galleryFilters.forEach((button) => {
+            button.setAttribute("aria-pressed", String(button === filter));
+          });
+          galleryCards.forEach((card) => {
+            card.hidden = category !== "all" && card.dataset.category !== category;
+          });
+          const count = visibleGalleryCards().length;
+          galleryCount.textContent = `${count} ${count === 1 ? "moment" : "moments"}`;
+        });
+      });
+
+      galleryCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          showPhoto(visibleGalleryCards().indexOf(card));
+          lightbox.showModal();
+        });
+      });
+
+      lightbox.querySelector("[data-lightbox-close]").addEventListener("click", () => lightbox.close());
+      lightbox.querySelector("[data-lightbox-previous]").addEventListener("click", () => showPhoto(activePhoto - 1));
+      lightbox.querySelector("[data-lightbox-next]").addEventListener("click", () => showPhoto(activePhoto + 1));
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) lightbox.close();
+      });
+      lightbox.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") showPhoto(activePhoto - 1);
+        if (event.key === "ArrowRight") showPhoto(activePhoto + 1);
+      });
+
+      const revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach((item) => revealObserver.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      }
+    </script>
   </body>
 </html>
