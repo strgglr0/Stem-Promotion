@@ -34,6 +34,23 @@
         scroll-padding-top: 6rem;
       }
 
+      .scroll-progress {
+        position: fixed;
+        z-index: 20;
+        inset: 0 0 auto;
+        height: 3px;
+        pointer-events: none;
+      }
+
+      .scroll-progress span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: var(--lime);
+        transform: scaleX(0);
+        transform-origin: left center;
+      }
+
       body {
         min-width: 320px;
         margin: 0;
@@ -1088,6 +1105,47 @@
         object-fit: cover;
       }
 
+      .back-to-top {
+        position: fixed;
+        z-index: 10;
+        right: 24px;
+        bottom: 24px;
+        display: grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 50%;
+        color: white;
+        background: var(--green);
+        box-shadow: 0 8px 24px rgba(13, 52, 35, 0.24);
+        font: inherit;
+        font-size: 1.3rem;
+        font-weight: 700;
+        opacity: 0;
+        transform: translateY(12px);
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 180ms ease, transform 180ms ease, background-color 180ms ease, visibility 180ms;
+      }
+
+      .back-to-top.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .back-to-top.is-visible:hover {
+        transform: translateY(-3px);
+        background: var(--green-dark);
+      }
+
+      .back-to-top:focus-visible {
+        outline: 3px solid var(--lime);
+        outline-offset: 3px;
+      }
+
       @media (max-width: 850px) {
         .nav-wrap {
           gap: 18px;
@@ -1340,6 +1398,11 @@
           flex-direction: column;
           gap: 12px;
         }
+
+        .back-to-top {
+          right: 18px;
+          bottom: 18px;
+        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -1360,6 +1423,7 @@
     </style>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></div>
     <header class="site-header">
       <nav class="nav-wrap shell" aria-label="Main navigation">
         <a class="brand" href="#home" aria-label="Plaridel Integrated National High School STEM home">
@@ -1600,8 +1664,8 @@
               <img src="STEM SURP( Student University Review Program)/6125f8d2-21f8-47e5-b15a-b40cc7dd3846.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
               <span>STEM SURP</span>
             </button>
-            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/first.jpe" data-caption="STEM Student University Review Program">
-              <img src="STEM SURP( Student University Review Program)/first.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/first(1).jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/first(1).jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
               <span>STEM SURP</span>
             </button>
             <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/41430c02-aa12-429e-b7e3-56e3e1303548.jpe" data-caption="STEM Student University Review Program">
@@ -1624,8 +1688,8 @@
               <img src="STEM SURP( Student University Review Program)/bffd3aec-240c-450b-a9dd-d7aded6dc512.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
               <span>STEM SURP</span>
             </button>
-            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/da256a00-0bab-4f78-9af6-78eee998e7d8.jpe" data-caption="STEM Student University Review Program">
-              <img src="STEM SURP( Student University Review Program)/da256a00-0bab-4f78-9af6-78eee998e7d8.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
+            <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/second.jpe" data-caption="STEM Student University Review Program">
+              <img src="STEM SURP( Student University Review Program)/second.jpe" alt="A moment from the STEM Student University Review Program" loading="lazy" />
               <span>STEM SURP</span>
             </button>
             <button class="gallery-card reveal" type="button" data-category="stem-surp" data-image="STEM SURP( Student University Review Program)/f38f3a07-281e-4d14-bc19-e859e216e40e.jpe" data-caption="STEM Student University Review Program">
@@ -1748,8 +1812,32 @@
         </div>
       </div>
     </dialog>
+    <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
     <script>
       document.documentElement.classList.add("js");
+
+      const scrollProgressBar = document.querySelector(".scroll-progress-bar");
+      const backToTopButton = document.querySelector(".back-to-top");
+      let scrollUpdateScheduled = false;
+
+      function updateScrollControls() {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollableHeight > 0
+          ? Math.min(Math.max(window.scrollY, 0) / scrollableHeight, 1)
+          : 0;
+        scrollProgressBar.style.transform = `scaleX(${progress})`;
+        backToTopButton.classList.toggle("is-visible", window.scrollY > 420);
+        scrollUpdateScheduled = false;
+      }
+
+      window.addEventListener("scroll", () => {
+        if (scrollUpdateScheduled) return;
+        scrollUpdateScheduled = true;
+        window.requestAnimationFrame(updateScrollControls);
+      }, { passive: true });
+      window.addEventListener("resize", updateScrollControls);
+      backToTopButton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "auto" }));
+      updateScrollControls();
 
       const galleryGrid = document.querySelector(".gallery-grid");
       const galleryCards = Array.from(document.querySelectorAll(".gallery-card"));
@@ -1763,8 +1851,9 @@
 
         const leftName = left.dataset.image.split("/").pop();
         const rightName = right.dataset.image.split("/").pop();
-        if (leftName === "first.jpe") return rightName === "first.jpe" ? 0 : -1;
-        if (rightName === "first.jpe") return 1;
+        const priority = (name) => name.startsWith("first") ? 0 : name === "second.jpe" ? 1 : 2;
+        const filePriorityDifference = priority(leftName) - priority(rightName);
+        if (filePriorityDifference !== 0) return filePriorityDifference;
         return leftName.localeCompare(rightName);
       });
       galleryGrid.append(...galleryCards);
