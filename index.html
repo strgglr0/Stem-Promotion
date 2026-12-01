@@ -896,8 +896,72 @@
 
       .minds-grid {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 14px;
+      }
+
+      .lead-contributor {
+        display: grid;
+        grid-template-columns: minmax(240px, 0.8fr) 1.2fr;
+        overflow: hidden;
+        margin-bottom: 38px;
+        border: 1px solid rgba(23, 35, 27, 0.08);
+        border-radius: 24px;
+        background: white;
+        box-shadow: 0 16px 42px rgba(23, 35, 27, 0.09);
+      }
+
+      .lead-contributor img {
+        display: block;
+        width: 100%;
+        height: 360px;
+        object-fit: cover;
+        object-position: center 28%;
+        background: #dce5d2;
+      }
+
+      .lead-contributor-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: clamp(28px, 5vw, 64px);
+      }
+
+      .lead-contributor-label {
+        margin-bottom: 20px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        color: var(--green-dark);
+        background: #edf4d8;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .lead-contributor h3 {
+        margin: 0 0 13px;
+        font-size: clamp(1.8rem, 3vw, 2.55rem);
+        letter-spacing: -0.05em;
+        line-height: 1.08;
+      }
+
+      .lead-contributor p {
+        max-width: 430px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      .minds-team-heading {
+        margin: 0 0 17px;
+        color: var(--green-dark);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
       }
 
       .mind-card {
@@ -1241,10 +1305,6 @@
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .minds-grid {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
         .gallery-card.reveal:nth-child(n),
         .mind-card.reveal:nth-child(n) {
           transition-delay: 0ms;
@@ -1391,6 +1451,23 @@
 
         .minds-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .lead-contributor {
+          grid-template-columns: 1fr;
+          margin-bottom: 30px;
+        }
+
+        .lead-contributor img {
+          height: 280px;
+        }
+
+        .lead-contributor-copy {
+          padding: 25px;
+        }
+
+        .lead-contributor-label {
+          margin-bottom: 15px;
         }
 
         .gallery-card {
@@ -1832,15 +1909,20 @@
           <div class="section-heading reveal">
             <div>
               <p class="section-kicker">Made with curiosity</p>
-              <h2>Meet the minds behind this page.</h2>
+              <h2>The people behind this page.</h2>
             </div>
             <p>A little introduction to the team who brought this STEM story together.</p>
           </div>
+          <article class="lead-contributor reveal">
+            <img src="Minds%20Behind%20Stem%20Promotion%20Page/Rica%20Mae%20Noche%20-%20Main.jpe" alt="Portrait of Rica Mae Noche" loading="lazy" />
+            <div class="lead-contributor-copy">
+              <span class="lead-contributor-label">Main page contributor</span>
+              <h3>Rica Mae Noche</h3>
+              <p>Recognized for her leading contribution to the making of this STEM promotion page.</p>
+            </div>
+          </article>
+          <h3 class="minds-team-heading">Also behind the page</h3>
           <div class="minds-grid">
-            <article class="mind-card reveal">
-              <img src="Minds%20Behind%20Stem%20Promotion%20Page/Rica%20Mae%20Noche%20-%20Main.jpe" alt="Portrait of Rica Mae Noche" loading="lazy" />
-              <div class="mind-card-copy"><h3>Rica Mae Noche</h3><p>STEM Strand Promotion Team</p></div>
-            </article>
             <article class="mind-card reveal">
               <img src="Minds%20Behind%20Stem%20Promotion%20Page/Andrea%20Marie%20Caguil.jpe" alt="Portrait of Andrea Marie Caguil" loading="lazy" />
               <div class="mind-card-copy"><h3>Andrea Marie Caguil</h3><p>STEM Strand Promotion Team</p></div>
